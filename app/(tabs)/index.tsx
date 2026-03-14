@@ -1,6 +1,7 @@
+import { Button } from "@expo/ui/jetpack-compose";
 import { Image } from "expo-image";
 import { Link, useRouter } from "expo-router";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function Index(){
     const router = useRouter();
@@ -9,7 +10,9 @@ export default function Index(){
             <Image style={styles.image} source={{uri: "https://placehold.co/100x100/00cc66/FFF"}} />
             <Text>Hello World!</Text>
             <Link style={styles.link} href={'/about'}>Learn more &raquo; </Link>
-            <Button title="Navigate" onPress={() => router.push("/about") } />
+            <Button onPress={() => router.push("/about") }>
+                <Text>Navigate</Text>
+            </Button>
         </View>
     );
 }
